@@ -1,6 +1,6 @@
 ---
 name: verify-findings
-description: Verify and triage review findings without code changes; use when a second-agent review summary is pasted and you must confirm or refute each finding before acting.
+description: Verify and triage review findings without code changes; use when a second-agent review summary is pasted and you must confirm or refute each finding before acting. Use main-agent or highest-quality reviewer verification; do not use explorer subagents for this review work.
 ---
 # Verify Findings
 ## Core Rules
@@ -8,6 +8,10 @@ description: Verify and triage review findings without code changes; use when a 
 - Do not run formatters, generators, or commands that write to disk.
 - If verification requires a write, running tests, network access, or a long-running command, ask first.
 - Focus on evidence and reproducibility, not fixes.
+- Do not use `explorer` subagents for finding verification or review adjudication.
+- Keep verification in the current/main agent by default so it uses the best available model and full context.
+- If the user explicitly asks for delegated independent verification, or a local instruction forces delegation, use the highest-quality non-explorer option available, such as a `reviewer` agent or a default agent that inherits the current model.
+- Treat review-finding verification as targeted evidence checking, not broad codebase exploration.
 ## Workflow
 1. Restate the findings as a numbered checklist if the input is unstructured.
 2. Investigate each finding with read-only commands (rg, ls, cat, git show) and code inspection.
